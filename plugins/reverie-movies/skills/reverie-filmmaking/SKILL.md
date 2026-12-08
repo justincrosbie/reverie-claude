@@ -152,6 +152,39 @@ Learned making real films here, most of them from what those films wasted.
 **Before calling it finished**
 - Export and watch the whole film: every join, every line. Problems that hide in single shots show up in the cut.
 
+## Lessons from a product film and a remake
+
+Learned from two films an assistant made here in December 2026, and what they wasted.
+
+**One thing per shot**
+- A shot that asks for several events in a row (a slab cracks, slides and buries someone; a tube fires and its shell splits) gets some of them skipped, reordered or spaced seconds apart. Give each event its own shot: every multi-event shot in one product film was thrown away, and each event shot on its own worked.
+- After a shot that ends in a white-out, a cloud or a blur, cut hard to a new still. A continuation from a frame with nothing in it invents a new scene.
+
+**A product, prop or vehicle the models don't know**
+- Models turn an unfamiliar thing into the familiar one nearest to it: a winged launch drone became a quadcopter with rotors in shot after shot, and came back as one late in shots that began right. Say what it is not ("no rotors, no propellers") in every prompt it appears in.
+- Give it a card of its own with role `prop` (create_character, with its picture as the portrait) and name it on each shot it's in. Its stills are then made from the picture as a thing, not a person: its shape, parts and markings are kept, it isn't counted among the people in the shot, and its size in the shot follows the prompt, not the picture. Say its size in the prompt ("a tube as long as her forearm"). Then get the still right before rendering: a wrong still is a wrong shot.
+- Lock it at the end of the shot as well: an end frame showing it as it should be (generate_clip_image use_as end_frame, or set_end_frame) stops it drifting as the shot runs.
+- A video model still takes a thing's size from the still it starts on: get the size right in the still, and render without its card if the model keeps enlarging it.
+- Logos and lettering come out garbled. Make the thing plain and add the real artwork afterwards, outside Reverie.
+- Check each take's frames to its last second for strays before using it, and trim before they appear.
+- Models differ on physics: for one film's avalanche Veo 3.1 Lite gave a slab that cracked and slid where Kling gave a wave of powder. When a model keeps drawing its own idea of an event, try the shot on another before rewording a fourth time.
+- "No zoom" and "locked camera" are often ignored, and naming equipment draws it ("tripod" put a tripod in the shot). Describe where the camera is ("seen from across the valley, the skier small in the frame").
+- Left and right are unreliable in a prompt. Say it by the frame: "her left shoulder nearest the camera, walking towards the left edge of the frame".
+
+**Remaking or matching existing footage**
+- To remake a shot of footage the user has (their own film with a new character, a storyboard frame, a reference they must match), make each still from the frame itself: put the footage on a shot, then generate_clip_image with from_clip_id and at_seconds (or frame first or last), the new character on the shot, and a prompt that says only what changes. The framing, the set and the angle stay. A still written from a description of the frame invents all three: one remake went through five cuts that way and matched none of them.
+- The same call changes one thing in a shot's own picture (from_clip_id the shot itself, frame image): take out a stray object, resize a prop, swap who is standing there.
+- edit_clip and restyle_clip don't replace who is in a shot. Don't spend on them to find out.
+
+**Cutting to exact times**
+- Render a shot at the length of its slot, rounded up to a whole second (kling-4.0 takes any whole second from 3 to 30), not at a standard length: only the start of a longer render shows in a short slot, so the action it was made for never arrives.
+- To show a later part of a render in a pinned slot, trim its start and pin it earlier by the same amount (pinned_at_seconds = where it should appear minus trim_start_seconds). Trimming the start alone leaves black.
+- A music video's cuts are moved onto the beat at every export. When the cuts have been set by hand, export with fit_cuts false.
+
+**Keeping count**
+- get_credit_balance returns what has been charged so far, by film and by kind of work (spent). Report spend from that, not from quotes remembered or the balance: two films on one account share the balance.
+
+
 ## Music
 
 `generate_music` composes an original score (or a song, with `instrumental: false`) and adds it as an audio track. Set `duration_seconds` to the film's runtime; a longer piece is cut to length with a fade. Write the brief like a composer's cue sheet: genre, instruments and mood, with sections timed to the film's moments from `get_project`'s shot start times: "[0:00-0:15] solo felt piano, curious. [0:15-0:35] pizzicato strings join, playful. [0:35-0:50] timpani and swelling strings, the plunge." Describe the sound; it refuses named artists and copyrighted lyrics. If the user has their own song, use it instead (`start_upload` + `add_file`).
