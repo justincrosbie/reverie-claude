@@ -174,7 +174,7 @@ Learned from two films an assistant made here in December 2026, and what they wa
 **Remaking or matching existing footage**
 - To remake a shot of footage the user has (their own film with a new character, a storyboard frame, a reference they must match), make each still from the frame itself: put the footage on a shot, then generate_clip_image with from_clip_id and at_seconds (or frame first or last), the new character on the shot, and a prompt that says only what changes. The framing, the set and the angle stay. A still written from a description of the frame invents all three: one remake went through five cuts that way and matched none of them.
 - The same call changes one thing in a shot's own picture (from_clip_id the shot itself, frame image): take out a stray object, resize a prop, swap who is standing there.
-- edit_clip and restyle_clip don't replace who is in a shot. Don't spend on them to find out.
+- edit_clip and restyle_clip rarely replace who is in a shot: on one film one try in four did, and the rest failed or left the person as they were. Use a still made from the frame.
 
 **Cutting to exact times**
 - Render a shot at the length of its slot, rounded up to a whole second (kling-4.0 takes any whole second from 3 to 30), not at a standard length: only the start of a longer render shows in a short slot, so the action it was made for never arrives.
@@ -197,6 +197,14 @@ Uploading the user's files: `start_upload` returns an `upload_url` to PUT the by
 - **Shots are silent unless you pass `with_audio: true`** (50% more). Ask whether the user wants sound before quoting.
 
 ## Keeping a character identical
+
+Everything saved on a character's card is used every time they're in a shot, so fill the card in:
+
+- **Appearance** (`create_character` / `update_character`): their hair, build and what they wear, down to the shoes. It goes to every still and video they're in, for whatever the pictures and the shot's description don't show.
+- **Their portrait** keeps their face.
+- **Their full-length picture** (`make_character_views`, made from the portrait) keeps their build and clothes. Make it for anyone who is in more than one scene, once the portrait is right. A new scene's first still is made from it with the portrait.
+- Without a full-length picture, a new scene's still takes their clothes from the first still of an earlier scene that shows them. Within a scene, each still takes them from the scene's earlier stills.
+- To change what someone wears for a scene, say so in that shot's description ("Nora, now in a black evening dress"): the description wins over the pictures across scenes. Otherwise describe what they wear the same way every time, or leave it out: a different description re-dresses them.
 
 For a real person, a costume or a mascot that must never change:
 
